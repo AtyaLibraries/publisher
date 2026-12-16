@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "policyVersion": "1.8.0",
+  "policyVersion": "1.9.0",
   "packages": [
     {
       "packageId": "Atya.Application.Idempotency",
@@ -175,6 +175,60 @@
       "repository": "Atya",
       "defaultBranch": "main",
       "symbols": "required"
+    },
+    {
+      "packageId": "Atya.Admin.Access",
+      "repository": "Atya.Admin",
+      "defaultBranch": "main",
+      "symbols": "required"
+    },
+    {
+      "packageId": "Atya.Admin.AspNetCore",
+      "repository": "Atya.Admin",
+      "defaultBranch": "main",
+      "symbols": "required"
+    },
+    {
+      "packageId": "Atya.Admin.Audit",
+      "repository": "Atya.Admin",
+      "defaultBranch": "main",
+      "symbols": "required"
+    },
+    {
+      "packageId": "Atya.Admin.Email",
+      "repository": "Atya.Admin",
+      "defaultBranch": "main",
+      "symbols": "required"
+    },
+    {
+      "packageId": "Atya.Admin.Settings",
+      "repository": "Atya.Admin",
+      "defaultBranch": "main",
+      "symbols": "required"
+    },
+    {
+      "packageId": "Atya.Admin.SystemInfo",
+      "repository": "Atya.Admin",
+      "defaultBranch": "main",
+      "symbols": "required"
+    },
+    {
+      "packageId": "Atya.Admin.Ui",
+      "repository": "Atya.Admin",
+      "defaultBranch": "main",
+      "symbols": "required"
+    },
+    {
+      "packageId": "Atya.Admin.Users",
+      "repository": "Atya.Admin",
+      "defaultBranch": "main",
+      "symbols": "required"
+    },
+    {
+      "packageId": "Atya.Templates.Admin",
+      "repository": "Atya.Templates.Admin",
+      "defaultBranch": "main",
+      "symbols": "none"
     },
     {
       "packageId": "Atya.Templates.NuGetPackage",
