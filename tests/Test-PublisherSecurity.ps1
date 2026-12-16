@@ -444,7 +444,7 @@ try {
 
     Test-Case 'generated policy snapshot is byte-identical to recorded platform blob' {
         $actual = (& git -c "safe.directory=$($root.Replace('\', '/'))" hash-object $policyPath).Trim()
-        Assert-Equal '57299552fac7f21d7e0cb1e749575ebe2f81875e' $actual
+        Assert-Equal '7696668dc9c3a6a3ce85a0663cb430434908c941' $actual
     }
 
     $validBundle = Join-Path $temp 'valid-bundle'
@@ -828,16 +828,20 @@ try {
         Assert-Equal 'required' (Get-RepositorySymbolsPolicy $allowlistPath 'AtyaLibraries/Guards')
         Assert-Equal 'required' (Get-RepositorySymbolsPolicy $allowlistPath 'AtyaLibraries/Unlisted')
     }
-    Test-Case 'deployed policy maps every moved package to the monorepo and declares symbols none for exactly three' {
+    Test-Case 'deployed policy maps every moved package to the monorepo and declares symbols none for exactly four' {
         $deployed = Read-PublisherAllowlist $policyPath
         $none = @($deployed.packages | Where-Object { $_.symbols -ceq 'none' } | ForEach-Object packageId | Sort-Object)
-        Assert-Equal 'Atya.Build.Sdk|Atya.Templates.NuGetPackage|Atya.Templates.UiAutomation' ($none -join '|')
+        Assert-Equal 'Atya.Build.Sdk|Atya.Templates.Admin|Atya.Templates.NuGetPackage|Atya.Templates.UiAutomation' ($none -join '|')
         $monorepo = @($deployed.packages | Where-Object { $_.repository -ceq 'Atya' })
         Assert-Equal 29 $monorepo.Count
         foreach ($entry in $monorepo) { Assert-Equal 'main' $entry.defaultBranch }
         Assert-Equal 'mixed' (Get-RepositorySymbolsPolicy $policyPath 'AtyaLibraries/Atya')
         # Each template is a single-package, content-only repository of its own (ADR-14 amendment).
-        foreach ($template in @('Atya.Templates.NuGetPackage', 'Atya.Templates.UiAutomation')) {
+        $admin = @($deployed.packages | Where-Object { $_.repository -ceq 'Atya.Admin' })
+        Assert-Equal 8 $admin.Count
+        foreach ($entry in $admin) { Assert-Equal 'main' $entry.defaultBranch }
+        Assert-Equal 'required' (Get-RepositorySymbolsPolicy $policyPath 'AtyaLibraries/Atya.Admin')
+        foreach ($template in @('Atya.Templates.Admin', 'Atya.Templates.NuGetPackage', 'Atya.Templates.UiAutomation')) {
             $entry = @($deployed.packages | Where-Object { $_.packageId -ceq $template })
             Assert-Equal 1 $entry.Count
             Assert-Equal $template $entry[0].repository
