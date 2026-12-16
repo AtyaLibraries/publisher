@@ -6,7 +6,7 @@ package catalog.
 
 The snapshot in this revision was copied from
 `generated/publisher-allowlist.json` at platform commit
-`7b7c8dec491c0c7f7f8439dbf289fb9cca1ab153`. Its source blob is
+`f434e345786a72c3b61f3772ba1b602a384fdd6f`. Its source blob is
 `7696668dc9c3a6a3ce85a0663cb430434908c941`, policy version `1.9.0`, and schema
 version `1.0.0`.
 
