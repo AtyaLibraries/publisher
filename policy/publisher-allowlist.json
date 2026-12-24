@@ -114,7 +114,7 @@
       "packageId": "Atya.Governance.CodeQuality",
       "repository": "Atya",
       "defaultBranch": "main",
-      "symbols": "required"
+      "symbols": "none"
     },
     {
       "packageId": "Atya.Governance.Testing",

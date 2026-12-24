@@ -6,8 +6,8 @@ package catalog.
 
 The snapshot in this revision was copied from
 `generated/publisher-allowlist.json` at platform commit
-`4dd8a3aeb4a4db564c7a4a529f0604a434682e69`. Its source blob is
-`8a0ced84218a0ff913ae8e3b2087aed6b18d426d`, policy version `1.9.0`, and schema
+`2a3570c4019b8bd6ff312b3dcd97e186730de75e`. Its source blob is
+`cd2d7a5490cea833d4366bd0659c29db33f3da73`, policy version `1.9.0`, and schema
 version `1.0.0`.
 
 The 29 library, tooling and SDK packages of the library monorepo (ADR-14, including the two PostgreSQL adapters)
@@ -20,7 +20,7 @@ packages map to repository `Atya.Admin` on `main` with `<PackageId>/v<SemVer>` t
 
 Every entry carries an explicit `symbols` value. `required` (the managed default)
 demands a SourceLink-bound `.snupkg`. `none` is declared in platform for packages that
-ship no binaries (`Atya.Build.Sdk`, `Atya.Templates.Admin`, `Atya.Templates.Api`, `Atya.Templates.NuGetPackage`,
+ship no binaries (`Atya.Build.Sdk`, `Atya.Governance.CodeQuality`, `Atya.Templates.Admin`, `Atya.Templates.Api`, `Atya.Templates.NuGetPackage`,
 `Atya.Templates.UiAutomation`); the publisher then verifies, from the package bytes,
 that no binary is present and no symbol package exists. The package can never choose
 its own value: it comes only from this policy.
