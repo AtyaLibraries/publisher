@@ -444,7 +444,7 @@ try {
 
     Test-Case 'generated policy snapshot is byte-identical to recorded platform blob' {
         $actual = (& git -c "safe.directory=$($root.Replace('\', '/'))" hash-object $policyPath).Trim()
-        Assert-Equal '8a0ced84218a0ff913ae8e3b2087aed6b18d426d' $actual
+        Assert-Equal 'cd2d7a5490cea833d4366bd0659c29db33f3da73' $actual
     }
 
     $validBundle = Join-Path $temp 'valid-bundle'
@@ -828,10 +828,10 @@ try {
         Assert-Equal 'required' (Get-RepositorySymbolsPolicy $allowlistPath 'AtyaLibraries/Guards')
         Assert-Equal 'required' (Get-RepositorySymbolsPolicy $allowlistPath 'AtyaLibraries/Unlisted')
     }
-    Test-Case 'deployed policy maps every moved package to the monorepo and declares symbols none for exactly five' {
+    Test-Case 'deployed policy maps every moved package to the monorepo and declares symbols none for exactly six' {
         $deployed = Read-PublisherAllowlist $policyPath
         $none = @($deployed.packages | Where-Object { $_.symbols -ceq 'none' } | ForEach-Object packageId | Sort-Object)
-        Assert-Equal 'Atya.Build.Sdk|Atya.Templates.Admin|Atya.Templates.Api|Atya.Templates.NuGetPackage|Atya.Templates.UiAutomation' ($none -join '|')
+        Assert-Equal 'Atya.Build.Sdk|Atya.Governance.CodeQuality|Atya.Templates.Admin|Atya.Templates.Api|Atya.Templates.NuGetPackage|Atya.Templates.UiAutomation' ($none -join '|')
         $monorepo = @($deployed.packages | Where-Object { $_.repository -ceq 'Atya' })
         Assert-Equal 29 $monorepo.Count
         foreach ($entry in $monorepo) { Assert-Equal 'main' $entry.defaultBranch }
