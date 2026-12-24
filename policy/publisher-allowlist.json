@@ -231,6 +231,12 @@
       "symbols": "none"
     },
     {
+      "packageId": "Atya.Templates.Api",
+      "repository": "Atya.Templates.Api",
+      "defaultBranch": "main",
+      "symbols": "none"
+    },
+    {
       "packageId": "Atya.Templates.NuGetPackage",
       "repository": "Atya.Templates.NuGetPackage",
       "defaultBranch": "main",
