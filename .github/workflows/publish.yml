@@ -102,6 +102,18 @@ jobs:
         with:
           global-json-file: source/${{ steps.request.outputs.global_json }}
 
+      # The build action runs dotnet from the workspace root, outside source/, where the requested global.json has no
+      # effect: the newest SDK on the runner would build the package. Place the file where the SDK looks for it.
+      - name: Pin the requested SDK
+        shell: pwsh
+        env:
+          REQUEST_GLOBAL_JSON: ${{ steps.request.outputs.global_json }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Copy-Item -LiteralPath "source/$env:REQUEST_GLOBAL_JSON" -Destination ./global.json
+          dotnet --version
+          if ($LASTEXITCODE -ne 0) { throw 'The SDK requested by global.json is not available.' }
+
       - name: Locate package inputs
         id: package_inputs
         working-directory: source
