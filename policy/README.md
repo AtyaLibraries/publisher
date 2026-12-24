@@ -6,13 +6,13 @@ package catalog.
 
 The snapshot in this revision was copied from
 `generated/publisher-allowlist.json` at platform commit
-`f434e345786a72c3b61f3772ba1b602a384fdd6f`. Its source blob is
-`7696668dc9c3a6a3ce85a0663cb430434908c941`, policy version `1.9.0`, and schema
+`4dd8a3aeb4a4db564c7a4a529f0604a434682e69`. Its source blob is
+`8a0ced84218a0ff913ae8e3b2087aed6b18d426d`, policy version `1.9.0`, and schema
 version `1.0.0`.
 
 The 29 library, tooling and SDK packages of the library monorepo (ADR-14, including the two PostgreSQL adapters)
-map to repository `Atya` on `main`; their tags are `<PackageId>/v<SemVer>`. The two template
-packages are repositories of their own (ADR-14 amendment) and use the unprefixed `v<SemVer>` tag.
+map to repository `Atya` on `main`; their tags are `<PackageId>/v<SemVer>`. The template
+packages (`Atya.Templates.NuGetPackage`, `Atya.Templates.UiAutomation` and `Atya.Templates.Api`) are repositories of their own (ADR-14 amendment) and use the unprefixed `v<SemVer>` tag.
 
 The Admin product family (Constitution 4.0.0) is the third exception: the eight `Atya.Admin.*`
 packages map to repository `Atya.Admin` on `main` with `<PackageId>/v<SemVer>` tags, and
@@ -20,7 +20,7 @@ packages map to repository `Atya.Admin` on `main` with `<PackageId>/v<SemVer>` t
 
 Every entry carries an explicit `symbols` value. `required` (the managed default)
 demands a SourceLink-bound `.snupkg`. `none` is declared in platform for packages that
-ship no binaries (`Atya.Build.Sdk`, `Atya.Templates.Admin`, `Atya.Templates.NuGetPackage`,
+ship no binaries (`Atya.Build.Sdk`, `Atya.Templates.Admin`, `Atya.Templates.Api`, `Atya.Templates.NuGetPackage`,
 `Atya.Templates.UiAutomation`); the publisher then verifies, from the package bytes,
 that no binary is present and no symbol package exists. The package can never choose
 its own value: it comes only from this policy.
